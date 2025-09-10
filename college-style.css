@@ -1,0 +1,99 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: #ff8800;
+  color: white;
+  padding: 20px;
+}
+
+form {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  display: inline-block;
+  margin: 20px auto;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  background: #ff8800;
+  color: white;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e67300;
+}
+
+/* ID Card Style */
+.id-card {
+  width: 320px;
+  height: 200px;
+  margin: 20px auto;
+  display: flex;
+  justify-content: space-between;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+}
+
+.front, .back {
+  width: 50%;
+  padding: 10px;
+  background: white;
+  border: 2px solid #ff8800;
+  border-radius: 10px;
+}
+
+.photo-box {
+  width: 80px;
+  height: 80px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid #ff8800;
+}
+
+.photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.logo {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #ff8800;
+}
+
+.rfid {
+  margin-top: 20px;
+  font-size: 14px;
+  color: black;
+  border: 1px dashed #ff8800;
+  padding: 5px;
+}

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic ID Card Generator</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- html2canvas library for screenshot -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <!-- docx library for Word export -->
+  <script src="https://cdn.jsdelivr.net/npm/docx@7.7.0/build/index.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #1a2530;
+    }
+
+    .form-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 200px;
+    }
+
+    .form-group label {
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: center;
+    }
+
+    .id-card {
+      width: 280px;
+      height: 450px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* FRONT SIDE */
+    .front { background: linear-gradient(180deg, #1a2530 40%, #ffffff 40%); color: #1a2530; }
+    .front-header { background: #7ac142; color: #fff; text-align: center; padding: 12px; font-size: 16px; font-weight: 600; }
+    .photo-frame { width: 110px; height: 110px; border-radius: 50%; background: #fff; border: 5px solid #7ac142; overflow: hidden; margin: 40px auto 20px; }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .id-content { text-align: center; margin-bottom: 25px; }
+    .id-content h2 { margin: 5px 0; font-size: 18px; font-weight: 600; }
+    .id-content p { margin: 3px 0; font-size: 12px; color: #555; }
+    .info { padding: 0 25px; font-size: 12px; line-height: 1.7; }
+    .info strong { display: inline-block; width: 70px; color: #1a2530; }
+
+    /* BACK SIDE */
+    .back { background: #1a2530; color: white; text-align: center; position: relative; }
+    .back-header { background: #7ac142; padding: 12px; font-size: 16px; font-weight: 600; }
+    .back-content { padding: 20px; text-align: left; font-size: 12px; line-height: 1.6; background: #fff; color: #1a2530; margin: 30px 20px 100px; border-radius: 8px; }
+    .back-content strong { color: #7ac142; }
+    .rfid { position: absolute; bottom: 90px; left: 50%; transform: translateX(-50%); background: #fff; padding: 6px 10px; border-radius: 5px; }
+    .rfid img { width: 60px; height: 60px; object-fit: contain; }
+    .barcode { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: #fff; padding: 8px 12px; border-radius: 5px; }
+    .barcode img { width: 140px; height: 60px; object-fit: contain; }
+
+    /* Download buttons */
+    .download-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .download-buttons button {
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 5px;
+      background: #7ac142;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .download-buttons button:hover { background: #5fa22f; }
+  </style>
+</head>
+<body>
+
+  <h1>ID Card Generator</h1>
+
+  <!-- Input Form -->
+  <div class="form-container">
+    <div class="form-group"><label for="company">Company / Institute Name</label><input type="text" id="company" value="COMPANY / INSTITUTE NAME"></div>
+    <div class="form-group"><label for="name">Full Name</label><input type="text" id="name" value="JOHN DOE"></div>
+    <div class="form-group"><label for="designation">Designation</label><input type="text" id="designation" value="Graphic Designer"></div>
+    <div class="form-group"><label for="idno">ID Number</label><input type="text" id="idno" value="CF102356"></div>
+    <div class="form-group"><label for="dob">Date of Birth</label><input type="text" id="dob" value="24-10-2002"></div>
+    <div class="form-group"><label for="phone">Phone</label><input type="text" id="phone" value="+91 9876543210"></div>
+    <div class="form-group"><label for="email">Email</label><input type="text" id="email" value="johndoe@email.com"></div>
+    <div class="form-group"><label for="address">Address</label><textarea id="address">123, Main Street, Chennai - 600001, Tamil Nadu, India.</textarea></div>
+    <div class="form-group"><label for="note">Note</label><textarea id="note">This card is the property of the company. If found, please return to the HR department.</textarea></div>
+    <div class="form-group"><label for="photo">Upload Photo</label><input type="file" id="photo" accept="image/*"></div>
+  </div>
+
+  <!-- ID Cards -->
+  <div class="cards">
+    <div class="id-card front" id="front-card">
+      <div class="front-header" id="front-company">COMPANY / INSTITUTE NAME</div>
+      <div class="photo-frame"><img id="front-photo" src="https://via.placeholder.com/110" alt="Profile"></div>
+      <div class="id-content"><h2 id="front-name">JOHN DOE</h2><p id="front-designation">Graphic Designer</p></div>
+      <div class="info">
+        <p><strong>ID No:</strong> <span id="front-idno">CF102356</span></p>
+        <p><strong>DOB:</strong> <span id="front-dob">24-10-2002</span></p>
+        <p><strong>Phone:</strong> <span id="front-phone">+91 9876543210</span></p>
+        <p><strong>Email:</strong> <span id="front-email">johndoe@email.com</span></p>
+      </div>
+    </div>
+
+    <div class="id-card back" id="back-card">
+      <div class="back-header" id="back-company">COMPANY / INSTITUTE NAME</div>
+      <div class="back-content">
+        <p><strong>Address:</strong><br><span id="back-address">123, Main Street, Chennai - 600001, Tamil Nadu, India.</span></p>
+        <p><strong>Note:</strong><br><span id="back-note">This card is the property of the company. If found, please return to the HR department.</span></p>
+      </div>
+      <div class="rfid"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/NFC_icon.svg/1024px-NFC_icon.svg.png" alt="RFID"></div>
+      <div class="barcode"><img id="barcode" src="https://barcode.tec-it.com/barcode.ashx?data=CF102356&code=Code128&dpi=96" alt="Barcode"></div>
+    </div>
+  </div>
+
+  <!-- Download Buttons -->
+  <div class="download-buttons">
+    <button onclick="downloadAsImage()">Download as PNG</button>
+    <button onclick="downloadAsDoc()">Download as DOCX</button>
+  </div>
+
+  <script>
+    // Update ID card dynamically
+    const inputs = document.querySelectorAll('.form-container input, .form-container textarea');
+    inputs.forEach(input => input.addEventListener('input', updateCard));
+
+    document.getElementById('photo').addEventListener('change', function(event){
+      const reader = new FileReader();
+      reader.onload = function(){ document.getElementById('front-photo').src = reader.result; }
+      reader.readAsDataURL(event.target.files[0]);
+    });
+
+    function updateCard() {
+      document.getElementById('front-company').textContent = document.getElementById('company').value;
+      document.getElementById('back-company').textContent = document.getElementById('company').value;
+      document.getElementById('front-name').textContent = document.getElementById('name').value;
+      document.getElementById('front-designation').textContent = document.getElementById('designation').value;
+      document.getElementById('front-idno').textContent = document.getElementById('idno').value;
+      document.getElementById('front-dob').textContent = document.getElementById('dob').value;
+      document.getElementById('front-phone').textContent = document.getElementById('phone').value;
+      document.getElementById('front-email').textContent = document.getElementById('email').value;
+      document.getElementById('back-address').textContent = document.getElementById('address').value;
+      document.getElementById('back-note').textContent = document.getElementById('note').value;
+
+      const idValue = document.getElementById('idno').value;
+      document.getElementById('barcode').src = `https://barcode.tec-it.com/barcode.ashx?data=${encodeURIComponent(idValue)}&code=Code128&dpi=96`;
+    }
+
+    // Download as PNG using html2canvas
+    async function downloadAsImage() {
+      const cards = document.querySelector('.cards');
+      const canvas = await html2canvas(cards);
+      const link = document.createElement('a');
+      link.download = 'ID_Card.png';
+      link.href = canvas.toDataURL();
+      link.click();
+    }
+
+    // Download as DOCX using docx library
+    async function downloadAsDoc() {
+      const { Document, Packer, Paragraph, TextRun, ImageRun } = window.docx;
+
+      // Capture front card as image
+      const frontCanvas = await html2canvas(document.getElementById('front-card'));
+      const frontData = frontCanvas.toDataURL('image/png');
+
+      // Capture back card as image
+      const backCanvas = await html2canvas(document.getElementById('back-card'));
+      const backData = backCanvas.toDataURL('image/png');
+
+      const doc = new Document({
+        sections: [{
+          children: [
+            new Paragraph({ children: [new ImageRun({ data: await fetch(frontData).then(res=>res.arrayBuffer()), transformation: { width: 280, height: 450 } })] }),
+            new Paragraph({ text: "" }),
+            new Paragraph({ children: [new ImageRun({ data: await fetch(backData).then(res=>res.arrayBuffer()), transformation: { width: 280, height: 450 } })] }),
+          ]
+        }]
+      });
+
+      const blob = await Packer.toBlob(doc);
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'ID_Card.docx';
+      link.click();
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ID Card Generator</title>
+  <script src="libs/html2canvas.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #4a148c;
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    header a {
+      color: #ffeb3b;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 3rem auto;
+      max-width: 1000px;
+      padding: 0 1rem;
+    }
+
+    /* Form Section */
+    .form-section {
+      flex: 1;
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+    .form-section h2 {
+      margin-bottom: 1rem;
+      color: #4a148c;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    input {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+    }
+    button {
+      background: #ff6f61;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #ff8a65;
+    }
+
+    /* Preview Section */
+    .preview {
+      flex: 1;
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    .id-card {
+      width: 300px;
+      height: 180px;
+      background: linear-gradient(135deg, #e1bee7, #bbdefb);
+      border-radius: 10px;
+      padding: 1rem;
+      margin: auto;
+      text-align: left;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .id-card h3 {
+      margin: 0;
+      color: #4a148c;
+    }
+    .id-card p {
+      margin: 0;
+      color: #333;
+    }
+    .download-btn {
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ID Card Generator</h1>
+    <p><a href="index.html">← Back to Home</a></p>
+  </header>
+
+  <div class="container">
+    <!-- Form -->
+    <div class="form-section">
+      <h2>Enter Details</h2>
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+      </div>
+      <div class="form-group">
+        <label for="designation">Designation</label>
+        <input type="text" id="designation" placeholder="Enter designation">
+      </div>
+      <button onclick="updateCard()">Preview</button>
+    </div>
+
+    <!-- Preview -->
+    <div class="preview">
+      <h2>Preview</h2>
+      <div id="idCard" class="id-card">
+        <h3 id="cardName">Your Name</h3>
+        <p id="cardDesignation">Your Designation</p>
+      </div>
+      <button class="download-btn" onclick="downloadCard()">Download</button>
+    </div>
+  </div>
+
+  <script>
+    function updateCard() {
+      document.getElementById("cardName").innerText = 
+        document.getElementById("name").value || "Your Name";
+      document.getElementById("cardDesignation").innerText = 
+        document.getElementById("designation").value || "Your Designation";
+    }
+
+    function downloadCard() {
+      let card = document.getElementById("idCard");
+      html2canvas(card).then(canvas => {
+        let link = document.createElement("a");
+        link.download = "id-card.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      });
+    }
+  </script>
+</body>
+</html>

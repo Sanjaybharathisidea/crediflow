@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CrediFlow | Instant ID Card Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* Base styles */
+  body {
+    margin: 0; padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at 60% 40%, #232220 60%, #19181a 100%);
+    color: #f7f7f4;
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.5;
+    font-weight: 400;
+    scroll-behavior: smooth;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 50px;
+    background: rgba(34, 32, 32, 0.95);
+    box-shadow: 0 4px 15px rgba(201, 166, 58, 0.4);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #f7d94f;
+    text-shadow: 0 0 10px #c9a63a;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+
+  .logo:hover { color: #fff9cc; }
+
+  nav {
+    display: flex;
+    gap: 36px;
+    font-weight: 600;
+  }
+
+  nav a {
+    color: #e7c96c;
+    font-size: 1.05rem;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  nav a:hover { background-color: #c9a63a44; color: #fff9cc; }
+
+  .header-buttons a {
+    text-decoration: none;
+  }
+
+  .login-btn {
+    background: transparent;
+    border: 2px solid #f7d94f;
+    padding: 9px 24px;
+    font-weight: 700;
+    color: #f7d94f;
+    border-radius: 9px;
+    transition: 0.3s;
+  }
+
+  .login-btn:hover { background: #f7d94f; color: #232220; }
+
+  .signup-btn {
+    background: linear-gradient(90deg, #f7d94f 20%, #c9a63a 95%);
+    color: #232220;
+    border-radius: 14px;
+    padding: 12px 36px;
+    font-weight: 700;
+    transition: 0.35s;
+  }
+
+  .signup-btn:hover { background: #fff77a; transform: scale(1.07); }
+
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px;
+    gap: 60px;
+  }
+
+  /* Hero Section */
+  .hero {
+    text-align: center;
+    max-width: 600px;
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(90deg, #f7d94f, #fffde1, #f7d94f);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmerGradient 3s linear infinite;
+    margin-bottom: 20px;
+  }
+
+  @keyframes shimmerGradient {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    color: #f4e9b5;
+    margin-bottom: 30px;
+  }
+
+  .hero-btns {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .hero-btn, .download-btn {
+    background: linear-gradient(90deg, #f7d94f 10%, #c9a63a 100%);
+    padding: 16px 40px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #19181a;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+
+  .hero-btn:hover { background: #fff477; transform: scale(1.05); }
+
+  /* Features Section */
+  .features {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .feature {
+    background: #232220;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 4px 30px #c9a63a55;
+    width: 280px;
+    text-align: center;
+    transition: 0.3s;
+  }
+
+  .feature:hover { transform: translateY(-10px) scale(1.05); box-shadow: 0 10px 50px #c9a63aaa; }
+
+  .feature-num {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #f7d94f;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .feature-title {
+    font-weight: 700;
+    color: #fed862;
+    margin-bottom: 10px;
+  }
+
+  /* Contact Section */
+  #contact {
+    text-align: center;
+    max-width: 700px;
+    background: rgba(34,32,32,0.9);
+    padding: 40px 20px;
+    border-radius: 18px;
+    box-shadow: 0 0 36px #c9a63aaa;
+  }
+
+  #contact h2 { color:#f7d94f; margin-bottom: 20px; }
+  #contact p { color: #fff9cc; margin-bottom: 10px; }
+  #contact a { color: #ffd929; text-decoration: underline; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    color: #a99b51;
+    margin-top: 80px;
+    padding-bottom: 40px;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .features { flex-direction: column; align-items: center; }
+    nav { gap: 16px; flex-wrap: wrap; justify-content: center; }
+    header { flex-direction: column; gap: 15px; padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="logo">CrediFlow</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="templates.html">Templates</a>
+    <a href="#features">Features</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="header-buttons">
+    <a href="login.html" class="login-btn">Log in</a>
+    <a href="signup.html" class="signup-btn">Sign up</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Instant & Simple<br> ID Card Generator</h1>
+    <p>Create modern, secure ID cards in seconds — choose a template, fill details, and download instantly.</p>
+    <div class="hero-btns">
+      <a href="templates.html" class="hero-btn">Get Started</a>
+      <a href="#" class="download-btn">Download App</a>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="feature">
+      <span class="feature-num">01</span>
+      <div class="feature-title">Easy ID Generation</div>
+      Create, preview, and download customized ID cards quickly.
+    </div>
+    <div class="feature">
+      <span class="feature-num">02</span>
+      <div class="feature-title">Secure & Confidential</div>
+      All information is private; no data is shared externally.
+    </div>
+    <div class="feature">
+      <span class="feature-num">03</span>
+      <div class="feature-title">Modern Templates</div>
+      Choose stylish, professional card designs with gold accents.
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email us at <a href="mailto:support@crediflow.com">support@crediflow.com</a></p>
+    <p>Call us: <a href="tel:+911234567890">+91 12345 67890</a></p>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">© 2025 CrediFlow. All rights reserved.</div>
+</main>
+
+</body>
+</html>

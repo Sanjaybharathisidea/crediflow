@@ -1,0 +1,18 @@
+|-------------------|
+|        A          |  A: Header background (navy blue)
+|-------------------|
+|        B          |  B: Logo/Company Icon
+|-------------------|
+|        C          |  C: Company Name and Tagline
+|-------------------|
+|        D          |  D: Curve/Divider (navy + thin green arc)
+|-------------------|
+|        E          |  E: Circular Photo Holder (with border, chevron overlap)
+|-------------------|
+|        F          |  F: Name and Job Title section
+|-------------------|
+|        G          |  G: ID Number row
+|-------------------|
+|        H          |  H: Barcode row
+|-------------------|
+|-------------------|

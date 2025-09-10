@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ID Card Template Gallery</title>
+<style>
+  body {
+    background: radial-gradient(circle at top left, #1f1d1e, #151313);
+    font-family: 'Poppins', sans-serif;
+    color: #f7d94f;
+    margin: 20px;
+  }
+
+  #template-gallery {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  #template-gallery h2 {
+    font-weight: 900;
+    font-size: 2.2rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 32px;
+    text-shadow: 0 0 12px #c9a63a88;
+    color: #fff9cc;
+    user-select: none;
+    text-align: center;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 32px;
+    justify-content: center;
+  }
+
+  .filter-chip {
+    padding: 10px 20px;
+    background: rgba(201,166,58,0.15);
+    border: 1.5px solid rgba(201,166,58,0.5);
+    border-radius: 999px;
+    color: #f7d94f;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.3s ease;
+  }
+
+  .filter-chip.active,
+  .filter-chip:hover,
+  .filter-chip:focus {
+    background: rgba(201,166,58,0.35);
+    box-shadow: 0 0 16px #c9a63aaa;
+    outline: none;
+    transform: translateY(-2px) scale(1.05);
+  }
+
+  .search-container {
+    margin-bottom: 32px;
+    text-align: center;
+  }
+
+  .search-container input[type="search"] {
+    width: 100%;
+    max-width: 360px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 2px solid rgba(201,166,58,0.5);
+    background: rgba(34,32,32,0.85);
+    box-shadow: inset 0 0 12px #c9a63a44;
+    color: #fff9cc;
+    font-size: 1rem;
+    font-weight: 600;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+
+  .search-container input[type="search"]:focus {
+    border-color: #f7d94f;
+    box-shadow: 0 0 12px #f7d94f88 inset;
+  }
+
+  .template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(260px,1fr));
+    gap: 28px;
+  }
+
+  .template-card {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    background: rgba(34,32,32,0.95);
+    border: 2px solid rgba(201,166,58,0.4);
+    box-shadow: 0 10px 36px rgba(201,166,58,0.3) inset;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    outline-offset: 3px;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .template-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(201,166,58,0.5);
+  }
+
+  .template-card img {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    user-select: none;
+    transition: transform 0.35s ease;
+  }
+
+  .template-card:hover img {
+    transform: scale(1.03);
+  }
+
+  .template-card h3 {
+    font-weight: 800;
+    margin: 0 0 14px;
+    text-align: center;
+    user-select: none;
+    color: #fff9cc;
+    text-shadow: 0 0 6px #c9a63a77;
+  }
+
+  .template-card .btns {
+    display: flex;
+    gap: 12px;
+    padding: 0 12px 16px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .btn {
+    background-color: #f7d94f;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+    user-select: none;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    color: #19181a;
+  }
+
+  .btn:hover,
+  .btn:focus {
+    background-color: #c9a63a;
+    transform: scale(1.05);
+    outline: none;
+  }
+
+  @media (max-width: 768px) {
+    .template-grid {
+      grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+      gap: 20px;
+    }
+    .filters {
+      justify-content: flex-start;
+    }
+    .search-container input[type="search"] {
+      max-width: 100%;
+    }
+  }
+
+</style>
+</head>
+<body>
+  <section id="template-gallery" aria-label="ID Card Template Gallery">
+    <h2>Choose Your ID Card Template</h2>
+
+    <div class="filters" role="list" aria-label="Template categories">
+      <button class="filter-chip active" role="listitem" aria-pressed="true" data-category="all">All</button>
+      <button class="filter-chip" role="listitem" aria-pressed="false" data-category="minimal">Minimal</button>
+      <button class="filter-chip" role="listitem" aria-pressed="false" data-category="corporate">Corporate</button>
+    </div>
+
+    <div class="search-container">
+      <input type="search" aria-label="Search templates" placeholder="Search templates..." id="searchInput" />
+    </div>
+
+    <div class="template-grid" role="list" id="templateGrid" aria-live="polite">
+
+      <!-- Simple Minimal Template -->
+      <article tabindex="0" role="listitem" class="template-card" data-category="minimal" data-name="Simple Minimal">
+        <img src="image/temp1.png" alt="Template called Simple Minimal" />
+        <h3>Simple Minimal</h3>
+        <div class="btns">
+          <a href="id_card_generator1.html" class="btn" role="button">Select</a> <!-- CHANGED: removed Preview button -->
+        </div>
+      </article>
+
+      <!-- Corporate Gold Template -->
+      <article tabindex="0" role="listitem" class="template-card" data-category="corporate" data-name="Corporate Gold">
+        <img src="image/temp2.png" alt="Template called Corporate Gold" />
+        <h3>Corporate Gold</h3>
+        <div class="btns">
+          <a href="id_card_generator2.html" class="btn" role="button">Select</a> <!-- CHANGED -->
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <script>
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const searchInput = document.getElementById('searchInput');
+    const templateGrid = document.getElementById('templateGrid');
+    const templates = templateGrid.querySelectorAll('.template-card');
+
+    function filterTemplates() {
+      const selectedCategory = [...filterChips].find(chip => chip.classList.contains('active'))?.dataset.category || 'all';
+      const searchTerm = searchInput.value.trim().toLowerCase();
+
+      templates.forEach(tpl => {
+        const matchesCategory = selectedCategory === 'all' || tpl.dataset.category === selectedCategory;
+        const matchesSearch = tpl.dataset.name.toLowerCase().includes(searchTerm);
+        tpl.style.display = (matchesCategory && matchesSearch) ? 'flex' : 'none';
+      });
+    }
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => {
+          c.classList.remove('active');
+          c.setAttribute('aria-pressed', 'false');
+        });
+        chip.classList.add('active');
+        chip.setAttribute('aria-pressed', 'true');
+        filterTemplates();
+      });
+    });
+
+    searchInput.addEventListener('input', filterTemplates);
+  </script>
+</body>
+</html>
